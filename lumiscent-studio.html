@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumiscent Studio — Fragrance Made Personal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5EDD8;
+    --cream: #FAF7F2;
+    --ivory: #F2EDE4;
+    --charcoal: #1A1A1A;
+    --muted: #6B6359;
+    --dark: #0D0C0A;
+    --whatsapp: #25D366;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,9,8,0.92);
+    backdrop-filter: blur(12px);
+    padding: 14px 48px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: #fff;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(201,168,76,0.06) 0%, transparent 40%);
+  }
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    padding: 0 24px;
+    max-width: 800px;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-subtitle {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+  .btn-primary {
+    padding: 14px 36px;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+  .btn-outline {
+    padding: 14px 36px;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.8);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+  .hero-scroll span {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* DIVIDER */
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto;
+    max-width: 300px;
+  }
+
+  /* SECTION COMMON */
+  section {
+    padding: 100px 48px;
+  }
+  .section-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 48px;
+  }
+
+  /* WHY OILS */
+  .why-oils {
+    background: var(--ivory);
+    text-align: center;
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.2);
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .why-card {
+    background: var(--ivory);
+    padding: 48px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    transition: background 0.3s;
+  }
+  .why-card:hover { background: var(--cream); }
+  .why-icon {
+    width: 44px;
+    height: 44px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.2;
+  }
+  .why-card h3 {
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .why-card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* WHAT WE DO */
+  .what-we-do {
+    background: var(--dark);
+    color: #fff;
+  }
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: rgba(201,168,76,0.15);
+  }
+  .what-card {
+    background: #111009;
+    padding: 60px 48px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+  .what-card:hover { background: #161410; }
+  .what-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px;
+    height: 60px;
+    background: var(--gold);
+  }
+  .what-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .what-card h3 {
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .what-card p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 320px;
+  }
+
+  /* QUIZ */
+  .quiz-section {
+    background: #0D0C0A;
+    padding: 100px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .quiz-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+  .quiz-section .section-title { color: #fff; }
+  .quiz-section .section-subtitle {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.9rem;
+    font-weight: 300;
+    margin-bottom: 56px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+  .quiz-container {
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .quiz-progress-bar {
+    height: 2px;
+    background: rgba(201,168,76,0.2);
+    margin-bottom: 56px;
+    position: relative;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.5s ease;
+  }
+  .quiz-step {
+    display: none;
+  }
+  .quiz-step.active { display: block; }
+  .quiz-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 300;
+    color: #fff;
+    margin-bottom: 40px;
+    font-style: italic;
+    line-height: 1.3;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .quiz-option {
+    padding: 20px 24px;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+    font-weight: 300;
+  }
+  .quiz-option:hover, .quiz-option.selected {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+  }
+  .quiz-counter {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+  }
+  .quiz-next {
+    padding: 12px 32px;
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .quiz-next.enabled {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .quiz-next.enabled:hover { background: var(--gold-light); }
+
+  /* RESULT */
+  .quiz-result {
+    display: none;
+    text-align: center;
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .quiz-result.show { display: block; }
+  .result-card {
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 56px 48px;
+    background: rgba(201,168,76,0.04);
+    position: relative;
+  }
+  .result-card::before, .result-card::after {
+    content: '';
+    position: absolute;
+    width: 20px; height: 20px;
+    border-color: var(--gold);
+    border-style: solid;
+  }
+  .result-card::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .result-card::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+  .result-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .result-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: #fff;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .result-desc {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 420px;
+    margin: 0 auto 40px;
+  }
+  .result-ctas {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-retake {
+    padding: 12px 28px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.6);
+    background: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-retake:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-book {
+    padding: 12px 28px;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-book:hover { background: var(--gold-light); }
+
+  /* FIND US */
+  .find-us {
+    background: var(--cream);
+    text-align: center;
+  }
+  .markets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto 40px;
+  }
+  .market-card {
+    padding: 40px 28px;
+    border: 1px solid rgba(201,168,76,0.25);
+    background: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .market-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  }
+  .market-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .market-card:hover::before { transform: scaleX(1); }
+  .market-icon {
+    width: 32px;
+    height: 32px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+    margin: 0 auto 20px;
+    display: block;
+  }
+  .market-card h3 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .market-card p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .market-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .market-note a { color: var(--gold); text-decoration: none; }
+
+  /* SOCIAL PROOF */
+  .social-proof {
+    background: var(--dark);
+    overflow: hidden;
+  }
+  .social-proof .section-title { color: #fff; text-align: center; }
+  .carousel-wrapper {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    gap: 20px;
+  }
+  .review-card {
+    flex: 0 0 calc(33.333% - 14px);
+    background: #111009;
+    padding: 36px 32px;
+    border: 1px solid rgba(201,168,76,0.15);
+    position: relative;
+  }
+  .review-card::before, .review-card::after,
+  .review-card .corner-br, .review-card .corner-tl {
+    content: '';
+    position: absolute;
+    width: 14px; height: 14px;
+    border-color: rgba(201,168,76,0.4);
+    border-style: solid;
+  }
+  .review-card::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .review-card::after { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+  .review-card .corner-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+  .review-card .corner-bl { 
+    content: '';
+    position: absolute;
+    bottom: -1px; left: -1px;
+    width: 14px; height: 14px;
+    border-color: rgba(201,168,76,0.4);
+    border-style: solid;
+    border-width: 0 0 2px 2px;
+  }
+  .review-stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 12px;
+  }
+  .star { color: var(--gold); font-size: 0.85rem; }
+  .ig-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .ig-icon {
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ig-icon svg { width: 10px; height: 10px; fill: #fff; }
+  .ig-badge span {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em;
+  }
+  .review-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.65;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+  }
+  .author-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--gold);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 2px;
+  }
+  .author-handle {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.05em;
+  }
+  .carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .carousel-btn {
+    width: 44px; height: 44px;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: none;
+    color: var(--gold);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    font-size: 1rem;
+  }
+  .carousel-btn:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  /* WOOLWORTHS HIGHLIGHT */
+  .woolworths-block {
+    max-width: 700px;
+    margin: 64px auto 0;
+    background: var(--gold);
+    padding: 48px 56px;
+    text-align: center;
+    position: relative;
+  }
+  .woolworths-block .verified-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(26,26,26,0.6);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .woolworths-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--dark);
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  .woolworths-attr {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    letter-spacing: 0.08em;
+  }
+  .woolworths-attr span {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 300;
+    color: rgba(26,26,26,0.55);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+  .verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(0,0,0,0.1);
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    margin-left: 6px;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--ivory);
+    text-align: center;
+  }
+  .contact-section .section-title { margin-bottom: 16px; }
+  .contact-section .contact-sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 52px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .contact-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .btn-wa {
+    padding: 16px 40px;
+    background: var(--whatsapp);
+    color: #fff;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-wa:hover { background: #1da851; transform: translateY(-2px); }
+  .btn-ig {
+    padding: 16px 40px;
+    border: 1px solid var(--charcoal);
+    color: var(--charcoal);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 400;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-ig:hover {
+    background: var(--charcoal);
+    color: #fff;
+  }
+  .contact-meta {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    font-weight: 300;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.15em;
+  }
+  .footer-tagline {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* FLOATING WHATSAPP */
+  .floating-wa {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 999;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--whatsapp);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.35);
+    animation: waPulse 2.5s ease infinite;
+    transition: transform 0.3s;
+  }
+  .floating-wa:hover {
+    transform: scale(1.1);
+    animation: none;
+  }
+  .floating-wa svg { width: 26px; height: 26px; fill: #fff; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 4px 24px rgba(37,211,102,0.35); }
+    50% { box-shadow: 0 4px 40px rgba(37,211,102,0.6); }
+  }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    section { padding: 72px 24px; }
+    nav { padding: 18px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .what-grid { grid-template-columns: 1fr; }
+    .markets-grid { grid-template-columns: 1fr; gap: 16px; max-width: 420px; }
+    .review-card { flex: 0 0 calc(100% - 0px); }
+    .woolworths-block { padding: 36px 28px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .quiz-options { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Lumiscent Studio</a>
+  <ul class="nav-links">
+    <li><a href="#why">Why Oils</a></li>
+    <li><a href="#what">Services</a></li>
+    <li><a href="#quiz">Find Your Scent</a></li>
+    <li><a href="#find-us">Find Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Johannesburg · South Africa</span>
+    <h1 class="hero-title">Fragrance<br><em>Made Personal</em></h1>
+    <p class="hero-subtitle">Oil-based bespoke scents, crafted for who you are</p>
+    <div class="hero-ctas">
+      <a href="#quiz" class="btn-primary">Find Your Scent</a>
+      <a href="#contact" class="btn-outline">Contact Us</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- WHY OILS -->
+<section class="why-oils" id="why">
+  <div class="fade-in">
+    <span class="section-label">Why fragrance oils</span>
+    <h2 class="section-title">A better way to wear scent</h2>
+  </div>
+  <div class="why-grid fade-in">
+    <div class="why-card">
+      <svg class="why-icon" viewBox="0 0 44 44"><circle cx="22" cy="22" r="14"/><path d="M22 8v6M22 30v6M8 22h6M30 22h6"/></svg>
+      <h3>Longer Lasting</h3>
+      <p>Oil-based formulas cling to skin and release slowly throughout the day.</p>
+    </div>
+    <div class="why-card">
+      <svg class="why-icon" viewBox="0 0 44 44"><path d="M22 6c0 0-12 10-12 20a12 12 0 0024 0C34 16 22 6 22 6z"/></svg>
+      <h3>Alcohol-Free</h3>
+      <p>No harsh ethanol. Gentle, non-drying, and kind to all skin types.</p>
+    </div>
+    <div class="why-card">
+      <svg class="why-icon" viewBox="0 0 44 44"><path d="M14 30c0-8 8-16 8-24 0 8 8 16 8 24a8 8 0 01-16 0z"/></svg>
+      <h3>Skin-Nourishing</h3>
+      <p>Carrier oils hydrate as you wear — fragrance meets skincare.</p>
+    </div>
+    <div class="why-card">
+      <svg class="why-icon" viewBox="0 0 44 44"><rect x="10" y="14" width="24" height="20" rx="2"/><path d="M16 14v-4a6 6 0 0112 0v4M22 24v4"/></svg>
+      <h3>Travel-Friendly</h3>
+      <p>Compact rollers fit any bag. No spills, no restrictions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE DO -->
+<section class="what-we-do" id="what">
+  <div style="max-width:1000px;margin:0 auto 56px;text-align:center" class="fade-in">
+    <span class="section-label" style="color:var(--gold)">What we do</span>
+    <h2 class="section-title" style="color:#fff">Two ways to experience us</h2>
+  </div>
+  <div class="what-grid fade-in">
+    <div class="what-card">
+      <div class="what-num">01</div>
+      <h3>Custom Blending Sessions</h3>
+      <p>Sit with us and build a scent that is entirely yours. We guide you through notes, moods and memories to create something no one else will ever wear.</p>
+    </div>
+    <div class="what-card">
+      <div class="what-num">02</div>
+      <h3>Signature Rollers</h3>
+      <p>Can't make it to a session? Shop our curated oil-based roller collection — each blend crafted to leave a lasting impression wherever you go.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="fade-in">
+    <span class="section-label">Scent matchmaking</span>
+    <h2 class="section-title">Find Your Scent</h2>
+    <p class="section-subtitle">Answer five questions. We'll reveal the fragrance profile that was made for you.</p>
+  </div>
+
+  <div class="quiz-container fade-in">
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="progressFill" style="width:20%"></div>
+    </div>
+
+    <!-- Steps -->
+    <div class="quiz-step active" data-step="1">
+      <p class="quiz-question">"What's your vibe?"</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-value="warm">Warm &amp; Cosy</button>
+        <button class="quiz-option" data-value="fresh">Fresh &amp; Clean</button>
+        <button class="quiz-option" data-value="bold">Bold &amp; Mysterious</button>
+        <button class="quiz-option" data-value="light">Light &amp; Playful</button>
+      </div>
+      <div class="quiz-nav">
+        <span class="quiz-counter">01 / 05</span>
+        <button class="quiz-next" id="nextBtn1" onclick="nextStep(1)">Next →</button>
+      </div>
+    </div>
+
+    <div class="quiz-step" data-step="2">
+      <p class="quiz-question">"When do you wear fragrance most?"</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-value="daily">Every day</button>
+        <button class="quiz-option" data-value="date">Date nights</button>
+        <button class="quiz-option" data-value="work">At work</button>
+        <button class="quiz-option" data-value="special">Special occasions</button>
+      </div>
+      <div class="quiz-nav">
+        <span class="quiz-counter">02 / 05</span>
+        <button class="quiz-next" id="nextBtn2" onclick="nextStep(2)">Next →</button>
+      </div>
+    </div>
+
+    <div class="quiz-step" data-step="3">
+      <p class="quiz-question">"Which word speaks to you?"</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-value="earthy">Earthy</button>
+        <button class="quiz-option" data-value="floral">Floral</button>
+        <button class="quiz-option" data-value="woody">Woody</button>
+        <button class="quiz-option" data-value="spicy">Spicy</button>
+      </div>
+      <div class="quiz-nav">
+        <span class="quiz-counter">03 / 05</span>
+        <button class="quiz-next" id="nextBtn3" onclick="nextStep(3)">Next →</button>
+      </div>
+    </div>
+
+    <div class="quiz-step" data-step="4">
+      <p class="quiz-question">"Pick a texture."</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-value="silk">Silk</button>
+        <button class="quiz-option" data-value="leather">Leather</button>
+        <button class="quiz-option" data-value="linen">Linen</button>
+        <button class="quiz-option" data-value="velvet">Velvet</button>
+      </div>
+      <div class="quiz-nav">
+        <span class="quiz-counter">04 / 05</span>
+        <button class="quiz-next" id="nextBtn4" onclick="nextStep(4)">Next →</button>
+      </div>
+    </div>
+
+    <div class="quiz-step" data-step="5">
+      <p class="quiz-question">"Your ideal evening?"</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-value="rooftop">Rooftop drinks</button>
+        <button class="quiz-option" data-value="bookstore">Quiet bookstore</button>
+        <button class="quiz-option" data-value="forest">Forest walk</button>
+        <button class="quiz-option" data-value="candlelit">Candlelit dinner</button>
+      </div>
+      <div class="quiz-nav">
+        <span class="quiz-counter">05 / 05</span>
+        <button class="quiz-next" id="nextBtn5" onclick="showResult()">Reveal My Scent →</button>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="quiz-result" id="quizResult">
+      <div class="result-card">
+        <span class="result-label">Your signature scent profile</span>
+        <div class="result-name" id="resultName">Velvet Dusk</div>
+        <p class="result-desc" id="resultDesc">Warm amber and soft oud open into a heart of dark rose, finishing with sandalwood and musk. Rich, intimate, and completely unforgettable.</p>
+        <div class="result-ctas">
+          <button class="btn-retake" onclick="resetQuiz()">Retake the Quiz</button>
+          <a href="https://wa.me/27000000000?text=Hi%20Lumiscent%20Studio!%20I%20just%20did%20the%20scent%20quiz%20and%20got%20my%20profile.%20I%27d%20love%20to%20book%20a%20blending%20session!" class="btn-book" target="_blank">Book a Blending Session</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIND US -->
+<section class="find-us" id="find-us">
+  <div class="fade-in">
+    <span class="section-label">Where to find us</span>
+    <h2 class="section-title">Experience Us In Person</h2>
+  </div>
+  <div class="markets-grid fade-in">
+    <div class="market-card">
+      <svg class="market-icon" viewBox="0 0 32 32"><path d="M16 3C10.48 3 6 7.48 6 13c0 7.5 10 16 10 16s10-8.5 10-16c0-5.52-4.48-10-10-10zm0 13a3 3 0 110-6 3 3 0 010 6z"/></svg>
+      <h3>Fourways Mall Night Market</h3>
+      <p>Monthly event at Fourways Mall. Follow us to stay updated on dates.</p>
+    </div>
+    <div class="market-card">
+      <svg class="market-icon" viewBox="0 0 32 32"><path d="M16 3C10.48 3 6 7.48 6 13c0 7.5 10 16 10 16s10-8.5 10-16c0-5.52-4.48-10-10-10zm0 13a3 3 0 110-6 3 3 0 010 6z"/></svg>
+      <h3>4Ways Farmers Market</h3>
+      <p>Every Saturday &amp; Sunday · 9AM – 7PM<br>Entry: R20</p>
+    </div>
+    <div class="market-card">
+      <svg class="market-icon" viewBox="0 0 32 32"><path d="M16 3C10.48 3 6 7.48 6 13c0 7.5 10 16 10 16s10-8.5 10-16c0-5.52-4.48-10-10-10zm0 13a3 3 0 110-6 3 3 0 010 6z"/></svg>
+      <h3>Menlyn Lifestyle Experience</h3>
+      <p>Special events &amp; pop-ups at Menlyn. Selling out fast.</p>
+    </div>
+  </div>
+  <p class="market-note fade-in">Follow <a href="https://instagram.com/lumiscent_studio" target="_blank">@lumiscent_studio</a> on Instagram for updated market dates.</p>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="social-proof" id="reviews">
+  <div style="text-align:center;margin-bottom:56px" class="fade-in">
+    <span class="section-label">What people are saying</span>
+    <h2 class="section-title">The Lumiscent Circle</h2>
+  </div>
+
+  <div class="carousel-wrapper fade-in">
+    <div class="carousel-track" id="carouselTrack">
+
+      <div class="review-card">
+        <div class="corner-br"></div><div class="corner-bl"></div>
+        <div class="review-stars">★★★★★</div>
+        <div class="ig-badge"><div class="ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><span>Instagram</span></div>
+        <p class="review-quote">"I can't stop getting compliments. Need my refill ASAP."</p>
+        <div class="review-author">
+          <div class="author-avatar">D</div>
+          <div><div class="author-name">Da Real Zee</div><div class="author-handle">@da_real_zee_sa</div></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="corner-br"></div><div class="corner-bl"></div>
+        <div class="review-stars">★★★★★</div>
+        <div class="ig-badge"><div class="ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><span>Instagram</span></div>
+        <p class="review-quote">"Got my personalised fragrances and I'm so happy. Thank you!"</p>
+        <div class="review-author">
+          <div class="author-avatar">I</div>
+          <div><div class="author-name">Infinity Gal</div><div class="author-handle">@infinitygal12</div></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="corner-br"></div><div class="corner-bl"></div>
+        <div class="review-stars">★★★★★</div>
+        <div class="ig-badge"><div class="ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><span>Instagram</span></div>
+        <p class="review-quote">"Luxury in a bottle. This is what I'm talking about!"</p>
+        <div class="review-author">
+          <div class="author-avatar">C</div>
+          <div><div class="author-name">Connie B</div><div class="author-handle">@bhadie.conniee</div></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="corner-br"></div><div class="corner-bl"></div>
+        <div class="review-stars">★★★★★</div>
+        <div class="ig-badge"><div class="ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><span>Instagram</span></div>
+        <p class="review-quote">"My fragrance lasted the whole day!! Amazing product. Keep it up!!"</p>
+        <div class="review-author">
+          <div class="author-avatar">M</div>
+          <div><div class="author-name">Marvelas Works</div><div class="author-handle">@marvelasworks1</div></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="corner-br"></div><div class="corner-bl"></div>
+        <div class="review-stars">★★★★★</div>
+        <div class="ig-badge"><div class="ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><span>Instagram</span></div>
+        <p class="review-quote">"Elegance elegance elegance!!!"</p>
+        <div class="review-author">
+          <div class="author-avatar">G</div>
+          <div><div class="author-name">Gontse K</div><div class="author-handle">@gontsenkadimeng</div></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="corner-br"></div><div class="corner-bl"></div>
+        <div class="review-stars">★★★★★</div>
+        <div class="ig-badge"><div class="ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><span>Instagram</span></div>
+        <p class="review-quote">"Got my signature fragrance last week and I'm impressed."</p>
+        <div class="review-author">
+          <div class="author-avatar">L</div>
+          <div><div class="author-name">Lefara</div><div class="author-handle">@lefarabase</div></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="corner-br"></div><div class="corner-bl"></div>
+        <div class="review-stars">★★★★★</div>
+        <div class="ig-badge"><div class="ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><span>Instagram</span></div>
+        <p class="review-quote">"Please open a website or a number that we can order at — I need a refill!"</p>
+        <div class="review-author">
+          <div class="author-avatar">B</div>
+          <div><div class="author-name">Buns</div><div class="author-handle">@bunsbritz</div></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="corner-br"></div><div class="corner-bl"></div>
+        <div class="review-stars">★★★★★</div>
+        <div class="ig-badge"><div class="ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><span>Instagram</span></div>
+        <p class="review-quote">"Saw you guys at the market and I was so impressed!"</p>
+        <div class="review-author">
+          <div class="author-avatar">N</div>
+          <div><div class="author-name">Nxo</div><div class="author-handle">@nxo.moruri</div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="carousel-controls">
+      <button class="carousel-btn" onclick="moveCarousel(-1)">←</button>
+      <button class="carousel-btn" onclick="moveCarousel(1)">→</button>
+    </div>
+  </div>
+
+  <!-- WOOLWORTHS BLOCK -->
+  <div class="woolworths-block fade-in" style="margin-left:auto;margin-right:auto;max-width:700px;margin-top:64px;">
+    <span class="verified-label">Featured Partnership</span>
+    <div class="woolworths-quote">"Thanks for letting Woolworths be part of it!"</div>
+    <div class="woolworths-attr">
+      Woolworths South Africa · @woolworths_sa
+      <span class="verified-badge">✓ Verified</span>
+      <span>Officially commented on our post · March 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="fade-in">
+    <span class="section-label">Get in touch</span>
+    <h2 class="section-title">Start Your Scent Journey</h2>
+    <p class="contact-sub">Based in Johannesburg, South Africa.<br>Available at markets and by appointment.</p>
+    <div class="contact-btns">
+      <a href="https://wa.me/27000000000?text=Hi%20Lumiscent%20Studio!%20I%27d%20love%20to%20find%20out%20more%20about%20your%20fragrances." class="btn-wa" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <a href="https://instagram.com/lumiscent_studio" class="btn-ig" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Follow on Instagram
+      </a>
+    </div>
+    <p class="contact-meta">@lumiscent_studio · Fragrance Made Personal · Johannesburg, South Africa</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LUMISCENT STUDIO</div>
+  <div class="footer-tagline">Fragrance Made Personal</div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/27000000000?text=Hi%20Lumiscent%20Studio!%20I%27d%20love%20to%20find%20out%20more%20about%20your%20fragrances." class="floating-wa" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// FADE IN ON SCROLL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// QUIZ
+const answers = {};
+document.querySelectorAll('.quiz-options').forEach(opts => {
+  opts.querySelectorAll('.quiz-option').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const step = this.closest('.quiz-step').dataset.step;
+      opts.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+      this.classList.add('selected');
+      answers[step] = this.dataset.value;
+      const nextBtn = document.getElementById('nextBtn' + step);
+      if (nextBtn) nextBtn.classList.add('enabled');
+    });
+  });
+});
+
+function nextStep(current) {
+  if (!answers[current]) return;
+  document.querySelector(`[data-step="${current}"]`).classList.remove('active');
+  const next = current + 1;
+  document.querySelector(`[data-step="${next}"]`).classList.add('active');
+  const pct = ((next) / 5) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+const profiles = {
+  bold_spicy: { name: 'Ember & Oud', desc: 'Smoky oud and black pepper open into saffron and labdanum. Dark, commanding, and unmistakably yours.' },
+  warm_woody: { name: 'Velvet Dusk', desc: 'Warm amber and soft sandalwood meet dark rose. Rich, intimate, and completely unforgettable.' },
+  fresh_floral: { name: 'White Linen', desc: 'Crisp aldehydes and peony over clean musk. Effortlessly elegant — like fresh sheets in sunlight.' },
+  light_citrus: { name: 'Golden Hour', desc: 'Sun-warmed bergamot and neroli drift into soft white tea. Radiant, easy, and full of joy.' },
+  warm_earthy: { name: 'First Rain', desc: 'Petrichor and vetiver rooted in warm amber. Grounding, meditative, and deeply human.' },
+  bold_leather: { name: 'Midnight Moss', desc: 'Leather and dark patchouli over oakmoss. A scent that enters a room before you do.' },
+  fresh_linen: { name: 'Morning Mist', desc: 'Cool aquatics and white cedar over clean musk. The scent of possibility at dawn.' },
+  light_silk: { name: 'Champagne Skin', desc: 'Delicate ylang-ylang and peach skin over pale musk. Soft, luminous, and irresistible.' },
+};
+
+function showResult() {
+  if (!answers[5]) return;
+  document.querySelector('[data-step="5"]').classList.remove('active');
+  document.getElementById('progressFill').style.width = '100%';
+
+  const vibe = answers[1] || 'warm';
+  const note = answers[3] || 'woody';
+  const key = vibe + '_' + note;
+  const profile = profiles[key] || profiles['warm_woody'];
+
+  document.getElementById('resultName').textContent = profile.name;
+  document.getElementById('resultDesc').textContent = profile.desc;
+
+  const wa = document.querySelector('.btn-book');
+  wa.href = `https://wa.me/27000000000?text=Hi%20Lumiscent%20Studio!%20I%20just%20did%20the%20scent%20quiz%20and%20got%20${encodeURIComponent(profile.name)}.%20I%27d%20love%20to%20book%20a%20blending%20session!`;
+
+  document.getElementById('quizResult').classList.add('show');
+}
+
+function resetQuiz() {
+  document.getElementById('quizResult').classList.remove('show');
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  document.querySelector('[data-step="1"]').classList.add('active');
+  document.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.quiz-next').forEach(b => b.classList.remove('enabled'));
+  document.getElementById('progressFill').style.width = '20%';
+  Object.keys(answers).forEach(k => delete answers[k]);
+}
+
+// CAROUSEL
+let carouselIndex = 0;
+const track = document.getElementById('carouselTrack');
+const cards = track.querySelectorAll('.review-card');
+const isMobile = () => window.innerWidth <= 900;
+
+function getVisible() { return isMobile() ? 1 : 3; }
+
+function moveCarousel(dir) {
+  const visible = getVisible();
+  const max = cards.length - visible;
+  carouselIndex = Math.max(0, Math.min(carouselIndex + dir, max));
+  const cardW = cards[0].offsetWidth + 20;
+  track.style.transform = `translateX(-${carouselIndex * cardW}px)`;
+}
+
+// Touch swipe
+let touchStartX = 0;
+track.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX);
+track.addEventListener('touchend', e => {
+  const diff = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) moveCarousel(diff > 0 ? 1 : -1);
+});
+</script>
+</body>
+</html>
